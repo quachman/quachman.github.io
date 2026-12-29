@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Project index — Man Quach</title>
+<link rel="icon" href="mq.svg">
+<style>
+@font-face{font-family:DM;src:url(DMSans_400Regular.ttf);font-display:swap}
+@font-face{font-family:DM;src:url(DMSans_700Bold.ttf);font-weight:700;font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;background:#000;color:#fafafa;font:1rem/1.3 DM,Arial,sans-serif;padding:0 4.5% 55px}
+header{display:flex;align-items:center;justify-content:space-between;padding:23px 0;border-bottom:1px solid #333}
+header a{display:flex;align-items:center;gap:13px;letter-spacing:-.04em;font-size:1.15rem}
+header img{width:34px}a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.intro{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;margin:40px 0 28px}
+h1{font-size:clamp(2rem,3.45vw,4rem);letter-spacing:-.07em;font-weight:400;margin:0;line-height:1}
+button{font:inherit;border:0;border-bottom:1px solid transparent;background:none;color:#aaa;cursor:pointer;padding:8px 0;margin-right:20px}
+button[aria-pressed=true]{color:white;border-color:#eee}
+main{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 2vw}
+main a{display:block}main a:hover .page{border-color:#ccc}
+.page{overflow:hidden;position:relative;background:#161616;aspect-ratio:1360/870;border:1px solid #28282a;border-radius:12px;transition:border-color .25s}
+iframe{width:1360px;height:870px;transform-origin:0 0;border:0;pointer-events:none;position:absolute;top:0;left:0}
+h2{margin:13px 0 4px;font-weight:400;font-size:clamp(1.1rem,1.5vw,1.7rem);letter-spacing:-.04em}
+h2:after{content:' ↗';font-size:.9em;color:#aaa}
+small{color:#aaa;font-size:.9rem}
+main.mobile{grid-template-columns:repeat(6,minmax(0,1fr))}
+.mobile .page{aspect-ratio:390/844}
+.mobile iframe{width:390px;height:844px}
+@media(max-width:1080px){main{grid-template-columns:repeat(2,minmax(0,1fr))}main.mobile{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:700px){main{grid-template-columns:100%}main.mobile{grid-template-columns:repeat(2,minmax(0,1fr))}header a{font-size:1rem}header img{width:25px}header a:last-child{font-size:.94rem}.intro{margin:30px 0 20px}}
+</style>
+</head>
+<body>
+<header><a href="./"><img alt="" src="mq.svg">Man Quach</a><a href="./">Back to Studio ↗</a></header>
+<div class="intro"><h1>Project index</h1><div role="group" aria-label="Preview format"><button aria-pressed="true">Desktop</button><button aria-pressed="false">Mobile</button></div></div>
+<main></main>
+<script src="catalog.js"></script>
+<script>
+const grid=document.querySelector('main')
+for(const k of projectKeys){
+ const link=document.createElement('a'), card=caseStudies[k]
+ link.href='./#case/'+k
+ link.innerHTML='<div class="page"><iframe title="'+card.name+'" aria-hidden="true" tabindex="-1" inert></iframe></div><h2>'+card.name+'</h2><small>'+card.brand+' · '+card.period+'</small>'
+ const frame=link.querySelector('iframe')
+ frame.srcdoc='<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="site.css"><link rel="stylesheet" href="edition.css"><link rel="stylesheet" href="studio.css"><style>html{overflow:hidden}#spread{animation:none}.sheet,.phase{animation:none!important}.art:after{display:none!important}</style><article id="spread" class="story-'+k+'">'+stories[k]().replaceAll('loading="lazy"','loading="eager"')+'</article>'
+ grid.append(link)
+}
+function fit(){
+ const width=grid.classList.contains('mobile')?390:1360
+ for(const el of grid.querySelectorAll('iframe'))el.style.transform='scale('+el.parentNode.clientWidth/width+')'
+}
+const modes=document.querySelectorAll('button')
+modes.forEach((b,i)=>b.onclick=()=>{
+ grid.classList.toggle('mobile',!!i)
+ modes.forEach(t=>t.setAttribute('aria-pressed',String(t===b)))
+ fit()
+})
+new ResizeObserver(fit).observe(grid)
+fit()
+</script>
+</body></html>
